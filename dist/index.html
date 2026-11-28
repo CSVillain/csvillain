@@ -53,12 +53,17 @@ nav a:hover { text-decoration: underline; }
   .project { font-size: 3.8vw; letter-spacing: -.025em; }
   .knowledge { font-size: 2.95vw; }
 }
+header { background: linear-gradient(180deg, rgb(5 6 8 / 82%), rgb(5 6 8 / 40%)); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, rgb(4 5 7 / 68%), rgb(4 5 7 / 40%) 48%, rgb(4 5 7 / 27%)); }
+.intro p { max-width: min(33ch, 90vw); }
+@media (min-width: 701px) { .intro p { max-width: 39vw; } .explore { margin-top: 3vw; } }
+@media (max-width: 700px) { h1 { font-size: clamp(2rem, 8vw, 3rem); } }
 </style></head>
 <body><main>
 <section class="hero" aria-labelledby="title">
 <header><a class="brand" href="./">CSVillain</a><span class="rule" aria-hidden="true"></span>
 <nav aria-label="Main navigation"><a href="#projects">Projects</a><span aria-hidden="true">/</span><a href="https://github.com/CSVillain">GitHub</a></nav></header>
-<div class="intro"><h1 id="title">CSVillain</h1><p>Independent software &amp; experiments</p><a class="explore" href="#projects">Explore projects <span aria-hidden="true">→</span></a></div>
+<div class="intro"><h1 id="title">Selected work</h1><p>Knowledge engineering, software and play.</p><a class="explore" href="#projects">Explore projects <span aria-hidden="true">→</span></a></div>
 </section>
 <section id="projects" aria-label="Selected projects" tabindex="-1">
 <a class="project" href="https://github.com/CSVillain/Jifsaw">Jifsaw</a>
