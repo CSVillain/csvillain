@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CSVillain’s independent software and experiments. Explore Jifsaw and Knowledge Intelligence.">
+<title>CSVillain · Independent software &amp; experiments</title>
+<style>
+* { box-sizing: border-box; }
+:root { color-scheme: dark; --paper: #e3d9ce; --amber: #ffac45; --scene: url("artwork.png"); }
+body { margin: 0; background: #0a0a0c; color: var(--paper); font: 1rem/1.35 ui-monospace, "Courier New", monospace; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+.hero { position: relative; aspect-ratio: 1672/575; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--scene) top center / 100% auto no-repeat; }
+header { display: flex; align-items: center; gap: 1.2vw; padding: 1vw 1.7vw 0 2.85vw; }
+.brand { font-size: clamp(1.1rem,1.6vw,2rem); }
+.rule { height: 1px; background: #bfb3a8; flex: 1; }
+nav { display: flex; align-items: center; gap: 1.3vw; font-size: clamp(1rem,1.25vw,1.6rem); }
+nav a { padding-block: .35em; }
+.intro { position: absolute; top: 33%; left: 3.05%; }
+h1 { margin: 0; font-size: clamp(3rem,4.9vw,7rem); letter-spacing: .045em; font-weight: 400; }
+.intro p { margin: .25em 0 0; font-size: clamp(1rem,1.48vw,2rem); }
+.explore { display: inline-flex; align-items: center; gap: 1em; min-height: 44px; margin-top: 4.8vw; padding: .55em 1.25em; border: 1px solid #d5b998; border-radius: 5px; background: #090909c9; font-size: clamp(1rem,1.23vw,1.6rem); }
+.explore span { color: var(--amber); }
+#projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85vw; padding: 1.5vw 1.8vw 1.8vw; }
+.project { display: flex; position: relative; isolation: isolate; overflow: hidden; align-items: center; aspect-ratio: 2.59; padding: 4%; border: 1px solid #624231; border-radius: 7px; font: 300 clamp(2rem,3.5vw,5rem)/1.04 system-ui,sans-serif; letter-spacing: -.045em; }
+.project::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--scene); background-size: 200% 295%; background-position: left 96.3%; }
+.knowledge { font-size: clamp(1.8rem,2.65vw,4rem); }
+.knowledge::before { background-position-x: right; }
+.project:hover,.explore:hover { border-color: var(--amber); }
+nav a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+ html { scroll-behavior: smooth; }
+ .project::before { transition: transform .35s ease; }
+ .project:hover::before { transform: scale(1.018); }
+}
+@media (max-width: 700px) {
+ .hero { aspect-ratio: auto; min-height: 31rem; background: #0a0a0c; }
+ .hero::before { background-size: auto 83%; background-position: 65% top; mask-image: linear-gradient(black 36%, transparent 62%); }
+ header { padding: .8rem 1rem; gap: .7rem; background: #090909bd; }
+ nav { gap: .6rem; }
+ .intro { top: auto; bottom: 1.5rem; left: 5%; }
+ .explore { margin-top: 1.5rem; }
+ #projects { grid-template-columns: 1fr; gap: .75rem; padding: 0 4% 1rem; }
+}
+</style></head>
+<body><main>
+<section class="hero" aria-labelledby="title">
+<header><a class="brand" href="./">CSVillain</a><span class="rule" aria-hidden="true"></span>
+<nav aria-label="Main navigation"><a href="#projects">Projects</a><span aria-hidden="true">/</span><a href="https://github.com/CSVillain">GitHub</a></nav></header>
+<div class="intro"><h1 id="title">CSVillain</h1><p>Independent software &amp; experiments</p><a class="explore" href="#projects">Explore projects <span aria-hidden="true">→</span></a></div>
+</section>
+<section id="projects" aria-label="Selected projects" tabindex="-1">
+<a class="project" href="https://github.com/CSVillain/Jifsaw">Jifsaw</a>
+<a class="project knowledge" href="https://knowledge-intel.com">Knowledge<br>Intelligence</a>
+</section></main></body></html>
