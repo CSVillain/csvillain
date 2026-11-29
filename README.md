@@ -1,16 +1,19 @@
 # CSVillain
 
-I build software and do independent research on whether information can be trusted. I also made a jigsaw game that runs on GIFs.
+### Software, independent research, and a little play.
 
-**Portfolio:** [csvillain.com](https://csvillain.com)
+I build software and do independent research on whether information can be trusted. I also made a jigsaw game that runs on GIFs.
 
 ## Selected work
 
-- [Jifsaw](https://github.com/CSVillain/Jifsaw) — a browser jigsaw game for animated GIFs.
-- [Knowledge Intelligence](https://knowledge-intel.com) — independent research into the structure, context and ownership behind the information people rely on.
+### [Knowledge Intelligence](https://knowledge-intel.com)
 
-## About this repository
+Independent research into how information earns trust: its sources, context, ownership, and confidence.
 
-This repository contains the CSVillain portfolio site. GitHub Pages publishes the root `index.html` and its image assets when changes are pushed to `main`, using the [Pages workflow](.github/workflows/deploy-pages.yml).
+### [Jifsaw](https://github.com/CSVillain/Jifsaw)
 
-The `dist/` directory is retained for the separate OpenAI-hosted version configured in `.openai/hosting.json`.
+A browser jigsaw game made from animated GIFs. The picture keeps moving while you solve it.
+
+## Find me
+
+[Portfolio](https://csvillain.com) · [GitHub projects](https://github.com/CSVillain?tab=repositories)
