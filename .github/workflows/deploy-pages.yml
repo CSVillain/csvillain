@@ -31,7 +31,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp index.html CNAME favicon-face-64.png csvillain-charcoal-crop.png _site/
+          cp index.html CNAME favicon-face-64.png csvillain-charcoal-crop.png favicon-face-mono-64.png csvillain-charcoal-crop-mono.png _site/
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
