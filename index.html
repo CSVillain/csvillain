@@ -3,69 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="CSVillain’s independent software and experiments. Explore Jifsaw and Knowledge Intelligence.">
-<title>CSVillain · Independent software &amp; experiments</title>
+<meta name="description" content="Independent software and Knowledge Intelligence projects by CSVillain.">
+<title>CSVillain · Independent projects</title>
+<link rel="icon" type="image/png" href="favicon-face-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; }
-:root { color-scheme: dark; --paper: #e3d9ce; --amber: #ffac45; --scene: url("artwork.png"); }
-body { margin: 0; background: #0a0a0c; color: var(--paper); font: 1rem/1.35 ui-monospace, "Courier New", monospace; }
-a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
-.hero { position: relative; aspect-ratio: 1672/575; isolation: isolate; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--scene) top center / 100% auto no-repeat; }
-header { display: flex; align-items: center; gap: 1.2vw; padding: 1vw 1.7vw 0 2.85vw; }
-.brand { font-size: clamp(1.1rem,1.6vw,2rem); }
-.rule { height: 1px; background: #bfb3a8; flex: 1; }
-nav { display: flex; align-items: center; gap: 1.3vw; font-size: clamp(1rem,1.25vw,1.6rem); }
-nav a { padding-block: .35em; }
-.intro { position: absolute; top: 33%; left: 3.05%; }
-h1 { margin: 0; font-size: clamp(3rem,4.9vw,7rem); letter-spacing: .045em; font-weight: 400; }
-.intro p { margin: .25em 0 0; font-size: clamp(1rem,1.48vw,2rem); }
-.explore { display: inline-flex; align-items: center; gap: 1em; min-height: 44px; margin-top: 4.8vw; padding: .55em 1.25em; border: 1px solid #d5b998; border-radius: 5px; background: #090909c9; font-size: clamp(1rem,1.23vw,1.6rem); }
-.explore span { color: var(--amber); }
-#projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85vw; padding: 1.5vw 1.8vw 1.8vw; }
-.project { display: flex; position: relative; isolation: isolate; overflow: hidden; align-items: center; aspect-ratio: 2.59; padding: 4%; border: 1px solid #624231; border-radius: 7px; font: 300 clamp(2rem,3.5vw,5rem)/1.04 system-ui,sans-serif; letter-spacing: -.045em; }
-.project::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--scene); background-size: 200% 295%; background-position: left 96.3%; }
-.knowledge { font-size: clamp(1.8rem,2.65vw,4rem); }
-.knowledge::before { background-position-x: right; }
-.project:hover,.explore:hover { border-color: var(--amber); }
-nav a:hover { text-decoration: underline; }
-@media (prefers-reduced-motion: no-preference) {
- html { scroll-behavior: smooth; }
- .project::before { transition: transform .35s ease; }
- .project:hover::before { transform: scale(1.018); }
+:root{
+  color-scheme:dark;
+  /* neutral scale and semantic tokens (dark) */
+  --bg-canvas:#070707;--bg-inset:#0b0b0b;--bg-surface:#111111;--bg-surface-elevated:#191919;--bg-surface-hover:#222222;
+  --border-subtle:#242424;--border-default:#363636;--border-strong:#575757;
+  --text-primary:#f2f2f2;--text-secondary:#b3b3b3;--text-muted:#787878;
+  --accent-primary:#e8e8e8;--accent-contrast:#080808;
+  /* avatar tokens: used only inside the avatar */
+  --avatar-bg:#101010;--avatar-fg:#f0f0f0;--avatar-mid:#8a8a8a;--avatar-dark:#262626;--avatar-crt:#d8d8d8;
+  --avatar-glass:#090909;--avatar-shirt:#252729;--avatar-tie:#141414;--avatar-skin:#c8a282;--avatar-hair:#3b2a1e;--avatar-beard:#4a3525;
+  /* spacing, radius, size */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;
+  --radius-xs:3px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-avatar:18px;--radius-pill:9999px;
+  --max:1440px;--gutter:16px;--control-md:32px;--control-sm:28px;
+  --shadow-lg:0 24px 60px rgba(0,0,0,.75);
+  --sans:Inter,system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
 }
-@media (max-width: 700px) {
- .hero { aspect-ratio: auto; min-height: 31rem; background: #0a0a0c; }
- .hero::before { background-size: auto 83%; background-position: 65% top; mask-image: linear-gradient(black 36%, transparent 62%); }
- header { padding: .8rem 1rem; gap: .7rem; background: #090909bd; }
- nav { gap: .6rem; }
- .intro { top: auto; bottom: 1.5rem; left: 5%; }
- .explore { margin-top: 1.5rem; }
- #projects { grid-template-columns: 1fr; gap: .75rem; padding: 0 4% 1rem; }
-}
+@media (min-width:640px){:root{--gutter:24px}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg-canvas);color:var(--text-primary);font:400 12px/18px var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--text-primary)}
+:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gutter)}
+.mono{font-family:var(--mono)}
+.code{font:400 11px/16px var(--mono)}
+.skip{position:absolute;left:var(--space-4);top:-80px;background:var(--accent-primary);color:var(--accent-contrast);padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);z-index:50;font-weight:500}
+.skip:focus{top:var(--space-3)}
 
-@media (min-width: 701px) {
-  h1 { font-size: 5.65vw; line-height: 1.18; }
-  .intro p { font-size: 1.65vw; letter-spacing: .015em; }
-  .explore { min-width: 16.55vw; min-height: 3.3vw; justify-content: space-between; font-size: 1.38vw; }
-  .explore span { font-family: system-ui, sans-serif; font-size: 1.35em; line-height: 1; }
-  .project { font-size: 3.8vw; letter-spacing: -.025em; }
-  .knowledge { font-size: 2.95vw; }
+/* header */
+.site-header{position:sticky;top:0;z-index:20;background:var(--bg-surface);border-bottom:1px solid var(--border-subtle)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);min-height:48px;padding-block:var(--space-2)}
+.brand{display:flex;align-items:center;gap:var(--space-3);font:600 14px/20px var(--sans);text-decoration:none}
+.brand .mark{width:24px;height:24px;border-radius:var(--radius-xs);image-rendering:pixelated}
+.site-header nav{display:flex;gap:var(--space-2)}
+.site-header nav a{display:inline-flex;align-items:center;height:var(--control-md);padding-inline:var(--space-3);border-radius:var(--radius-md);text-decoration:none;color:var(--text-secondary);font-weight:500}
+.site-header nav a:hover{background:var(--bg-surface-hover);color:var(--text-primary)}
+
+/* hero (the cover: the only place type goes past the UI scale) */
+.hero{padding-block:var(--space-6) 40px}
+.hero-grid{display:grid;gap:var(--space-6);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:var(--space-2);color:var(--text-muted)}
+.dot{width:6px;height:6px;border-radius:var(--radius-pill);background:var(--accent-primary)}
+.hero h1{margin:0 0 var(--space-4);font:600 clamp(32px,7vw,64px)/1.05 var(--mono);letter-spacing:-.02em}
+.hero h1 .cursor{display:inline-block;width:.5em;height:.1em;margin-left:.08em;background:var(--accent-primary);vertical-align:baseline}
+.hero .lead{max-width:34ch;margin:0 0 var(--space-5);font:400 14px/20px var(--sans);color:var(--text-secondary)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:var(--control-md);padding-inline:var(--space-4);border-radius:var(--radius-md);border:1px solid var(--border-default);background:var(--bg-surface-elevated);color:var(--text-primary);font:500 12px/16px var(--sans);text-decoration:none;transition:background-color .14s,border-color .14s}
+.btn:hover{background:var(--bg-surface-hover);border-color:var(--border-strong)}
+.btn.primary{background:var(--accent-primary);border-color:var(--accent-primary);color:var(--accent-contrast)}
+.btn.primary:hover{background:var(--text-primary)}
+.avatar-card{margin:0;max-width:440px;width:100%;justify-self:center}
+.avatar-card .portrait{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.75));image-rendering:pixelated}
+.avatar-card figcaption{margin-top:var(--space-3);display:flex;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;color:var(--text-muted)}
+@media (min-width:1024px){
+  .hero{padding-block:48px 64px}
+  .hero-grid{grid-template-columns:repeat(12,1fr);column-gap:var(--space-5)}
+  .hero-copy{grid-column:1 / span 7}
+  .avatar-card{grid-column:9 / span 4}
 }
-header { background: linear-gradient(180deg, rgb(5 6 8 / 82%), rgb(5 6 8 / 40%)); }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, rgb(4 5 7 / 68%), rgb(4 5 7 / 40%) 48%, rgb(4 5 7 / 27%)); }
-.intro p { max-width: min(33ch, 90vw); }
-@media (min-width: 701px) { .intro p { max-width: 39vw; } .explore { margin-top: 3vw; } }
-@media (max-width: 700px) { h1 { font-size: clamp(2rem, 8vw, 3rem); } }
-</style></head>
-<body><main>
-<section class="hero" aria-labelledby="title">
-<header><a class="brand" href="./">CSVillain</a><span class="rule" aria-hidden="true"></span>
-<nav aria-label="Main navigation"><a href="#projects">Projects</a><span aria-hidden="true">/</span><a href="https://github.com/CSVillain">GitHub</a></nav></header>
-<div class="intro"><h1 id="title">Selected work</h1><p>Knowledge engineering, software and play.</p><a class="explore" href="#projects">Explore projects <span aria-hidden="true">→</span></a></div>
-</section>
-<section id="projects" aria-label="Selected projects" tabindex="-1">
-<a class="project" href="https://github.com/CSVillain/Jifsaw">Jifsaw</a>
-<a class="project knowledge" href="https://knowledge-intel.com">Knowledge<br>Intelligence</a>
-</section></main></body></html>
+@keyframes blink{50%{opacity:0}}
+.hero h1 .cursor{animation:blink 1s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){.hero h1 .cursor{animation:none}}
+
+/* sections */
+section.block{padding-block:var(--space-6);border-top:1px solid var(--border-subtle)}
+.section-head{padding-bottom:var(--space-4);margin-bottom:var(--space-5);border-bottom:1px solid var(--border-subtle)}
+.section-head h2{margin:0;font:600 clamp(24px,4vw,36px)/1.1 var(--mono);letter-spacing:-.02em;color:var(--text-primary)}
+.section-head .code{color:var(--text-muted)}
+.works{display:flex;flex-direction:column;gap:var(--space-6)}
+.work{display:grid;gap:var(--space-5);align-items:center}
+.work + .work{padding-top:var(--space-6);border-top:1px solid var(--border-subtle)}
+.work .visual{min-width:0}
+.work .visual .preview{border:0;border-radius:var(--radius-lg);background:var(--bg-surface);min-height:340px}
+.work .kind{color:var(--text-muted)}
+.work h3{margin:var(--space-3) 0 var(--space-4);font:600 clamp(28px,3.4vw,40px)/1.05 var(--mono);letter-spacing:-.02em}
+.work p{margin:0 0 var(--space-5);max-width:42ch;font-size:16px;line-height:1.6;color:var(--text-secondary)}
+.more{display:inline-block;color:var(--text-primary);font-weight:500;text-decoration:none;padding-bottom:2px;border-bottom:1px solid var(--border-strong)}
+.more:hover{border-bottom-color:var(--text-primary)}
+.more span{display:inline-block;margin-left:.35em;transition:transform .15s}
+.more:hover span{transform:translateX(4px)}
+@media (min-width:1024px){.work{grid-template-columns:repeat(12,1fr);column-gap:var(--space-6)}.work .visual{grid-column:1/8}.work .info{grid-column:9/13}.work:nth-child(even) .visual{grid-column:6/13;grid-row:1}.work:nth-child(even) .info{grid-column:1/5;grid-row:1}}
+@media (prefers-reduced-motion:reduce){.more span{transition:none}}
+.preview{background:var(--bg-inset);border:1px solid var(--border-subtle);border-radius:var(--radius-md);overflow:hidden}
+.jif{display:grid;place-items:center;padding:var(--space-4)}
+.jif svg{width:100%;max-width:440px;height:auto;max-height:290px}
+.sun{animation:sun 2s steps(1,end) infinite}
+@keyframes sun{0%{transform:translateX(0)}25%{transform:translateX(30px)}50%{transform:translateX(60px)}75%{transform:translateX(90px)}}
+@media (prefers-reduced-motion:reduce){.sun{animation:none}}
+.game iframe{display:block;width:100%;height:400px;border:0;background:var(--bg-inset)}
+.preview svg{display:block}
+.ki{padding:var(--space-5);justify-content:center;display:flex;flex-direction:column;gap:var(--space-3);flex:1}
+.ki .ask{display:flex;align-items:center;gap:var(--space-2);color:var(--text-muted)}
+.ki .ask .cursor{width:6px;height:11px;background:var(--accent-primary);animation:blink 1s steps(1,end) infinite}
+.ki svg{width:100%;max-width:440px;margin-inline:auto;height:auto;font:10px var(--mono);overflow:visible}
+.it{transform-box:fill-box;opacity:0;animation:ki-move 9s ease-in-out infinite;animation-delay:calc(var(--i) * 1.5s)}
+.it.a{fill:var(--accent-primary)}
+.it.b{fill:var(--bg-surface-elevated);stroke:var(--text-secondary);stroke-width:1.5}
+.it.c{fill:none;stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:3 2}
+@keyframes ki-move{0%{opacity:0;transform:translate(0,0)}6%{opacity:1;transform:translate(0,0)}20%{transform:translate(80px,0)}24%{transform:translate(80px,0)}40%{opacity:1;transform:translate(calc(150px + var(--dx)),var(--dy))}70%{opacity:1;transform:translate(calc(150px + var(--dx)),var(--dy))}80%,100%{opacity:0;transform:translate(calc(150px + var(--dx)),var(--dy))}}
+.scan{animation:ki-scan 1.5s linear infinite alternate}
+@keyframes ki-scan{to{transform:translateY(162px)}}
+.sc{fill:var(--text-primary);opacity:0;animation:ki-sc 9s steps(1,end) infinite;animation-delay:calc(var(--i) * 1.5s)}
+@keyframes ki-sc{0%,12%{opacity:0}12.01%,26%{opacity:1}26.01%,100%{opacity:0}}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-1)}
+.ph{padding:var(--space-1) var(--space-2);text-align:center;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:var(--text-muted);font-size:10px;animation:ki-ph 8s steps(1,end) infinite;animation-delay:calc(var(--i) * 2s)}
+@keyframes ki-ph{0%{color:var(--accent-contrast);background:var(--accent-primary);border-color:var(--accent-primary)}25%,100%{color:var(--text-muted);background:transparent;border-color:var(--border-subtle)}}
+@media (prefers-reduced-motion:reduce){.ki .ask .cursor,.scan,.ph,.sc{animation:none}.it{animation:none;opacity:1;transform:translate(calc(150px + var(--dx)),var(--dy))}.sc:first-of-type{opacity:1}.ph:first-child{color:var(--accent-contrast);background:var(--accent-primary);border-color:var(--accent-primary)}}
+.rows{display:flex;flex-direction:column;gap:var(--space-2)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:var(--space-3);background:var(--bg-surface-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-md)}
+.row b{font-weight:600}
+.row span{color:var(--text-secondary)}
+
+footer{border-top:1px solid var(--border-subtle);padding-block:var(--space-5)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-3);color:var(--text-muted)}
+footer a{color:var(--text-secondary)}
+.foot-name{font:600 16px/1.2 var(--mono);letter-spacing:-.02em;color:var(--text-primary)}
+.foot-name .cursor{display:inline-block;width:.5em;height:.1em;margin-left:.08em;background:var(--accent-primary);vertical-align:baseline;animation:blink 1s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){.foot-name .cursor{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="CSVillain home">
+      <img class="mark" src="favicon-face-64.png" width="24" height="24" alt="">
+      CSVillain
+    </a>
+    <nav aria-label="Main">
+      <a href="#work">Projects</a>
+      <a href="https://github.com/CSVillain">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>CSVillain<span class="cursor" aria-hidden="true"></span></h1>
+        <p class="lead">I build software and do independent research on whether information can be trusted. I also made a jigsaw game that runs on GIFs.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">View selected work</a>
+          <a class="btn" href="https://github.com/CSVillain">GitHub</a>
+        </div>
+      </div>
+      <figure class="avatar-card">
+        <img class="portrait" src="csvillain-charcoal-crop.png" width="786" height="742" alt="Pixel art avatar of CSVillain: a bearded man in sunglasses and a charcoal shirt typing at a desk, with a city skyline behind him">
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-h">Selected work</h2>
+      </div>
+      <div class="works">
+        <article class="work">
+          <div class="visual"><div class="preview game"><iframe src="https://csvillain.github.io/Jifsaw/" title="Jifsaw, playable in the page" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe></div></div>
+          <div class="info">
+            <span class="kind code">browser game</span>
+            <h3>Jifsaw</h3>
+            <p>A jigsaw with moving pieces. Jifsaw takes an animated GIF and turns it into a puzzle, so the picture keeps changing while you piece it together.</p>
+            <a class="more" href="https://github.com/CSVillain/Jifsaw">Explore Jifsaw on GitHub<span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="work">
+          <div class="visual"><div class="preview ki" role="img" aria-label="Animated diagram: knowledge items pass a confidence gate and are sorted into auto-validated, human review or withheld, across four phases: visibility, governance, confidence and decision use"><div class="ask code" aria-hidden="true"><span>is it safe to act on?</span><span class="cursor"></span></div><svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="130" y1="40" x2="345" y2="40" style="stroke:var(--border-default)" stroke-dasharray="2 4"/><text x="212" y="31" style="fill:var(--text-muted)">0.95+ auto-validated</text><line x1="130" y1="110" x2="345" y2="110" style="stroke:var(--border-default)" stroke-dasharray="2 4"/><text x="212" y="101" style="fill:var(--text-muted)">0.60-0.94 human review</text><line x1="130" y1="180" x2="345" y2="180" style="stroke:var(--border-default)" stroke-dasharray="2 4"/><text x="212" y="171" style="fill:var(--text-muted)">below 0.60 withheld</text><rect x="100" y="28" width="2" height="164" style="fill:var(--border-strong)"/><rect class="scan" x="97" y="28" width="8" height="2" style="fill:var(--accent-primary)"/><text x="20" y="140" text-anchor="middle" style="fill:var(--text-muted)">sources</text><text x="101" y="18" text-anchor="middle" style="fill:var(--text-muted)">confidence gate</text><rect class="it a" x="14" y="104" width="12" height="12" rx="2" style="--dy:-70px;--dx:0px;--i:0"/><rect class="it b" x="14" y="104" width="12" height="12" rx="2" style="--dy:0px;--dx:0px;--i:1"/><rect class="it c" x="14" y="104" width="12" height="12" rx="2" style="--dy:70px;--dx:0px;--i:2"/><rect class="it a" x="14" y="104" width="12" height="12" rx="2" style="--dy:-70px;--dx:18px;--i:3"/><rect class="it b" x="14" y="104" width="12" height="12" rx="2" style="--dy:0px;--dx:18px;--i:4"/><rect class="it c" x="14" y="104" width="12" height="12" rx="2" style="--dy:70px;--dx:18px;--i:5"/><text class="sc" x="101" y="212" text-anchor="middle" style="--i:0">score 0.97</text><text class="sc" x="101" y="212" text-anchor="middle" style="--i:1">score 0.82</text><text class="sc" x="101" y="212" text-anchor="middle" style="--i:2">score 0.41</text><text class="sc" x="101" y="212" text-anchor="middle" style="--i:3">score 0.96</text><text class="sc" x="101" y="212" text-anchor="middle" style="--i:4">score 0.67</text><text class="sc" x="101" y="212" text-anchor="middle" style="--i:5">score 0.38</text></svg><div class="phases code" aria-hidden="true"><span class="ph" style="--i:0">Visibility</span><span class="ph" style="--i:1">Governance</span><span class="ph" style="--i:2">Confidence</span><span class="ph" style="--i:3">Decision use</span></div></div></div>
+          <div class="info">
+            <span class="kind code">independent research</span>
+            <h3>Knowledge Intelligence</h3>
+            <p>How do you tell whether knowledge is useful? My independent work explores the structure, context and ownership behind the information people rely on.</p>
+            <a class="more" href="https://knowledge-intel.com">Explore Knowledge Intelligence<span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-name">CSVillain<span class="cursor" aria-hidden="true"></span></span>
+    <a href="https://github.com/CSVillain?tab=repositories">Browse repositories</a>
+  </div>
+</footer>
+</body>
+</html>
