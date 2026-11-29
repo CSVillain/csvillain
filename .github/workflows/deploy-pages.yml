@@ -28,14 +28,15 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp index.html CNAME favicon-face-64.png csvillain-charcoal-crop.png _site/
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: |
-            index.html
-            CNAME
-            favicon-face-64.png
-            csvillain-charcoal-crop.png
+          path: _site
 
       - name: Deploy site
         id: deployment
