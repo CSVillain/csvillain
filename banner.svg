@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="t d">
   <title id="t">CSVillain</title>
-  <desc id="d">CSVillain. Software, independent research, and a little play.</desc>
+  <desc id="d">CSVillain. Knowledge Engineering, Intelligence and Innovation.</desc>
   <style>
     text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
     .cursor { animation: blink 1.06s steps(1, end) infinite; }
     @keyframes blink { 0%, 49% { fill-opacity: 1; } 50%, 100% { fill-opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+    /* The shared V swaps between the CSV colour and the Villain colour */
+    .v { animation: vshift 4s ease-in-out infinite; }
+    @keyframes vshift { 0%, 35% { fill: #8c8c8c; } 50%, 85% { fill: #f2f2f2; } 100% { fill: #8c8c8c; } }
+    @media (prefers-reduced-motion: reduce) { .cursor, .v { animation: none; } }
   </style>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -26,8 +29,8 @@
   <text x="1248" y="31" font-size="14" fill="#6e6e6e" text-anchor="end">csvillain.com</text>
 
   <!-- logo with blinking cursor -->
-  <text x="64" y="176" font-size="104" font-weight="600" fill="#f2f2f2">CSVillain<tspan class="cursor" fill="#e4e4e4">█</tspan></text>
+  <text x="64" y="176" font-size="104" font-weight="400" fill="#f2f2f2"><tspan fill="#8c8c8c">CS</tspan><tspan class="v" fill="#f2f2f2">V</tspan>illain<tspan class="cursor" fill="#e4e4e4">█</tspan></text>
 
   <!-- tagline -->
-  <text x="68" y="238" font-size="26" fill="#a6a6a6">Software, independent research, and a little play.</text>
+  <text x="68" y="244" font-size="26" fill="#a6a6a6">Knowledge Engineering, Intelligence and Innovation.</text>
 </svg>

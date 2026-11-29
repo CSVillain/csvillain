@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.svg" alt="CSVillain: software, independent research, and a little play." width="100%">
+  <img src="banner.svg" alt="CSVillain: Knowledge Engineering, Intelligence and Innovation." width="100%">
 </p>
 
 <p align="center">
